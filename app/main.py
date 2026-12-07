@@ -2,15 +2,12 @@ from fastapi import FastAPI
 from app.api.health import router as health_router
 from app.core.config import settings
 
-
-def create_app() -> FastAPI:
+def create_application() -> FastAPI:
     application = FastAPI(
         title=settings.APP_NAME,
-        version=settings.APP_VERSION,
-        description="Asynchronous credit-risk scoring and LLM underwriting copilot.",
+        debug=settings.DEBUG,
     )
     application.include_router(health_router)
     return application
 
-
-app = create_app()
+app = create_application()

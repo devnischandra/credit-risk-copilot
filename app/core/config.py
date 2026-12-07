@@ -1,15 +1,34 @@
+from functools import lru_cache
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-# app setting's blueprint
 class Settings(BaseSettings):
-    APP_NAME: str = "AI Financial & Credit Risk Copilot"
-    APP_VERSION: str = "0.1.0"
-    ENVIRONMENT: str = "development"
+    # Application metadata
+    APP_NAME: str = "Credit Risk Copilot"
+    APP_ENV: str = "development"
+    DEBUG: bool = False
+    API_V1_PREFIX: str = "/api/v1"
 
+    # Database connection string
+    DATABASE_URL: str
+
+    # Security secret
+    SECRET_KEY: str
+
+    # Tell pydantic-settings where to load variables from
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
+        case_sensitive=True,
         extra="ignore",
     )
 
-settings = Settings()
+@lru_cache
+def get_settings() -> Settings:
+    """
+    Cached settings loader so .env is parsed once per process
+    rather than re-reading disk on every request.
+    """
+    return Settings()
+
+
+settings = get_settings()
