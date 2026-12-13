@@ -46,7 +46,7 @@ erDiagram
 ### 1. Clone & Install Dependencies
 
 ```bash
-git clone https://github.com/<your-username>/credit-risk-copilot.git
+git clone https://github.com/devnischandra/credit-risk-copilot.git
 cd credit-risk-copilot
 uv sync
 ```
