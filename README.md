@@ -97,6 +97,12 @@ The application will be available at:
 - **App Health Check:** http://127.0.0.1:8000/health
 - **Database Health Check:** http://127.0.0.1:8000/health/db
 
+---
 
+## Author & Contact
 
-*(Notation reminder: `||--o{` means **One-to-Zero-or-Many**—one `User` can submit zero or many `CreditApplication` records, while each `CreditApplication` belongs to exactly one `User`.)*
+**Nishant Chandra** — Applied AI & Backend Engineer (B.S. Data Science & Applications, IIT Madras)
+
+- **GitHub:** [@devnischandra](https://github.com/devnischandra)
+- **LinkedIn:** [linkedin.com/in/your-handle](https://www.linkedin.com/in/devnischandra)
+- **Email:** devnischandra@gmail.com
