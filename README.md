@@ -104,5 +104,5 @@ The application will be available at:
 **Nishant Chandra** — Applied AI & Backend Engineer (B.S. Data Science & Applications, IIT Madras)
 
 - **GitHub:** [@devnischandra](https://github.com/devnischandra)
-- **LinkedIn:** [linkedin.com/in/your-handle](https://www.linkedin.com/in/devnischandra)
+- **LinkedIn:** [linkedin.com/in/devnischandra](https://www.linkedin.com/in/devnischandra)
 - **Email:** devnischandra@gmail.com
