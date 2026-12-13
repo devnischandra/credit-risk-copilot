@@ -64,7 +64,7 @@ Ensure `.env` contains a valid async PostgreSQL URL:
 ```env
 APP_NAME="Credit Risk Copilot"
 ENVIRONMENT="development"
-DATABASE_URL="postgresql+asyncpg://postgres:postgres@localhost:5432/credit_risk_db"
+DATABASE_URL="postgresql+asyncpg://postgres:postgres@localhost:5432/credit_risk"
 ```
 
 Replace the username, password, host, port, and database name with your actual PostgreSQL credentials.
