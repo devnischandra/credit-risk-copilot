@@ -36,6 +36,8 @@ erDiagram
     }
 ```
 
+*(Notation reminder: `||--o{` means **One-to-Zero-or-Many**—one `User` can submit zero or many `CreditApplication` records, while each `CreditApplication` belongs to exactly one `User`.)*
+
 ## Local Setup & Run Guide
 
 ### Prerequisites
@@ -95,3 +97,6 @@ The application will be available at:
 - **App Health Check:** http://127.0.0.1:8000/health
 - **Database Health Check:** http://127.0.0.1:8000/health/db
 
+
+
+*(Notation reminder: `||--o{` means **One-to-Zero-or-Many**—one `User` can submit zero or many `CreditApplication` records, while each `CreditApplication` belongs to exactly one `User`.)*
