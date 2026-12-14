@@ -1,27 +1,32 @@
 from contextlib import asynccontextmanager
-from collections.abc import AsyncIterator
+
 from fastapi import FastAPI
-from app.api.health import router as health_router
+
+from app.api import auth, health
 from app.core.config import settings
 from app.core.database import engine
 
 
 @asynccontextmanager
-async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
-    # Startup logic runs before the app accepts requests
+async def lifespan(app: FastAPI):
     yield
-    # Shutdown logic runs when the app stops (Ctrl + C)
     await engine.dispose()
 
 
 def create_application() -> FastAPI:
-    application = FastAPI(
+    app = FastAPI(
         title=settings.APP_NAME,
         debug=settings.DEBUG,
         lifespan=lifespan,
     )
-    application.include_router(health_router)
-    return application
+
+    # Infrastructure health routes
+    app.include_router(health.router)
+
+    # Versioned API routes (/api/v1/...)
+    app.include_router(auth.router, prefix=settings.API_V1_PREFIX)
+
+    return app
 
 
 app = create_application()
