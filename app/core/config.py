@@ -14,6 +14,11 @@ class Settings(BaseSettings):
     # Security secret
     SECRET_KEY: str
 
+    # jwt
+    JWT_ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
+    REFRESH_TOKEN_EXPIRE_DAYS: int = 7
+
     # Tell pydantic-settings where to load variables from
     model_config = SettingsConfigDict(
         env_file=".env",
