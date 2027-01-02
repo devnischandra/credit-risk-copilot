@@ -6,3 +6,7 @@ class HealthResponse(BaseModel):
     app_name: str
     environment: str
     version: str
+
+class DbHealthResponse(BaseModel):
+    status: str
+    database: str
